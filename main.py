@@ -6,3 +6,5 @@ def add_application(applications, company, role):
 my_applications = []
 add_application(my_applications, "Infosys", "Python Developer")
 print(my_applications)
+add_application(my_applications, "TCS", "Backend Developer")
+print(my_applications)
