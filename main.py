@@ -20,3 +20,14 @@ def update_status(applications, company, new_status):
             app["status"] = new_status
 update_status(my_applications, "TCS", "Interview")
 show_applications(my_applications)
+
+def count_rejected(applications):
+    count = 0
+    for app in applications:
+        if app["status"] == "Rejected":
+            count = count + 1
+    return count
+
+update_status(my_applications, "Infosys", "Rejected")
+print("Rejected:", count_rejected(my_applications))
+
