@@ -13,3 +13,10 @@ def show_applications(applications):
     for app in applications:
         print(app["company"], "-", app["role"], "-", app["status"])
 show_applications(my_applications)
+
+def update_status(applications, company, new_status):
+    for app in applications:
+        if app["company"] == company:
+            app["status"] = new_status
+update_status(my_applications, "TCS", "Interview")
+show_applications(my_applications)
