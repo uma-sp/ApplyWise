@@ -8,3 +8,8 @@ add_application(my_applications, "Infosys", "Python Developer")
 print(my_applications)
 add_application(my_applications, "TCS", "Backend Developer")
 print(my_applications)
+
+def show_applications(applications):
+    for app in applications:
+        print(app["company"], "-", app["role"], "-", app["status"])
+show_applications(my_applications)
