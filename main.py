@@ -31,3 +31,15 @@ def count_rejected(applications):
 update_status(my_applications, "Infosys", "Rejected")
 print("Rejected:", count_rejected(my_applications))
 
+def count_statuses(applications):
+    counts = {}
+    for app in applications:
+        status = app["status"]
+        if status in counts:
+            counts[status] = counts[status] + 1
+        else:
+            counts[status] = 1
+    return counts
+
+print(count_statuses(my_applications))
+
