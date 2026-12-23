@@ -43,3 +43,8 @@ def count_statuses(applications):
 
 print(count_statuses(my_applications))
 
+company = input("Company: ")
+role = input("role: ")
+add_application(my_applications, company, role)
+show_applications(my_applications)
+
