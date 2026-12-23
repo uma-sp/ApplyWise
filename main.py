@@ -1,7 +1,20 @@
 print("ApplyWise is running")
 
+import json
+
 def add_application(applications, company, role):
     applications.append({"company": company, "role": role, "status": "Applied"})
+
+def save_applications(applications):
+    with open("applications.json", "w") as file:
+        json.dump(applications, file)
+
+def load_applications():
+    try:
+        with open("applications.json", "r") as file:
+            return json.load(file)
+    except FileNotFoundError:
+        return []
 
 my_applications = []
 add_application(my_applications, "Infosys", "Python Developer")
