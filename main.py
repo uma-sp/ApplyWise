@@ -1,6 +1,7 @@
+import json
+
 print("ApplyWise is running")
 
-import json
 
 def add_application(applications, company, role):
     applications.append({"company": company, "role": role, "status": "Applied"})
@@ -16,23 +17,14 @@ def load_applications():
     except FileNotFoundError:
         return []
 
-my_applications = []
-add_application(my_applications, "Infosys", "Python Developer")
-print(my_applications)
-add_application(my_applications, "TCS", "Backend Developer")
-print(my_applications)
-
 def show_applications(applications):
     for app in applications:
         print(app["company"], "-", app["role"], "-", app["status"])
-show_applications(my_applications)
 
 def update_status(applications, company, new_status):
     for app in applications:
         if app["company"] == company:
             app["status"] = new_status
-update_status(my_applications, "TCS", "Interview")
-show_applications(my_applications)
 
 def count_rejected(applications):
     count = 0
@@ -40,9 +32,6 @@ def count_rejected(applications):
         if app["status"] == "Rejected":
             count = count + 1
     return count
-
-update_status(my_applications, "Infosys", "Rejected")
-print("Rejected:", count_rejected(my_applications))
 
 def count_statuses(applications):
     counts = {}
@@ -54,10 +43,12 @@ def count_statuses(applications):
             counts[status] = 1
     return counts
 
-print(count_statuses(my_applications))
+my_applications = load_applications()
 
 company = input("Company: ")
-role = input("role: ")
+role = input("Role: ")
 add_application(my_applications, company, role)
 show_applications(my_applications)
+
+save_applications(my_applications)
 
