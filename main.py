@@ -47,8 +47,12 @@ my_applications = load_applications()
 
 company = input("Company: ")
 role = input("Role: ")
-add_application(my_applications, company, role)
-show_applications(my_applications)
 
-save_applications(my_applications)
+if company.strip() == "" or role.strip() == "":
+    print("Company and role can't be empty.")
+else:
+    add_application(my_applications, company, role)
+
+show_applications(my_applications)
+save_applications(my_applications) 
 
