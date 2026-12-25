@@ -7,7 +7,10 @@ ApplyWise is a command-line tool for tracking my job applications, so I can see 
 - Add a job application with a company and role
 - Show all applications with their current status
 - Update an application's status
-- Count how many applications were rejected
+- Show the rejection rate as a percentage:
+- Show follow-up reminders: for applications waiting 7+ days with no reply.
+- Record the date each application was added.
+
 - Keep applications between runs by saving them to a file
 
 ## How to run
@@ -18,7 +21,7 @@ source venv/bin/activate
 python main.py
 ```
 
-Choose an option from the menu. Choose 5 to quit and save.
+Choose an option from the menu. Choose 6 to quit and save.
 
 ## Status values
 
