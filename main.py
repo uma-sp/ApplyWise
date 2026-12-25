@@ -45,14 +45,32 @@ def count_statuses(applications):
 
 my_applications = load_applications()
 
-company = input("Company: ")
-role = input("Role: ")
+while True:
+    print("\n1. Add application")
+    print("2. Show applications")
+    print("3. Update status")
+    print("4. Count rejected")
+    print("5. Quit")
+    choice = input("Choose: ")
 
-if company.strip() == "" or role.strip() == "":
-    print("Company and role can't be empty.")
-else:
-    add_application(my_applications, company, role)
-
-show_applications(my_applications)
-save_applications(my_applications) 
+    if choice == "1":
+        company = input("Company: ")
+        role = input("Role: ")
+        if company.strip() == "" or role.strip() == "":
+            print("Company and role can't be empty.")
+        else:
+            add_application(my_applications, company, role)
+    elif choice == "2":
+        show_applications(my_applications)
+    elif choice == "3":
+        company = input("Company to update: ")
+        new_status = input("New status: ")
+        update_status(my_applications, company, new_status)
+    elif choice == "4":
+        print("Rejected:", count_rejected(my_applications))
+    elif choice == "5":
+        save_applications(my_applications)
+        break 
+    else:
+        print("Please choose 1 to 5.")
 
