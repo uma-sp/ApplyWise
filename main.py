@@ -45,6 +45,15 @@ def count_statuses(applications):
             counts[status] = 1
     return counts
 
+def rejection_rate(applications):
+    total = len(applications)
+    if total == 0:
+        print("No applications yet.")
+        return
+    rejected = count_rejected(applications)
+    rate = rejected / total * 100
+    print("Rejected:", rejected, "of", total, "-", round(rate, 1), "%")
+
 def follow_up_reminders(applications):
     print("Applications waiting 7+ days with no reply:")
     found = False
@@ -64,7 +73,7 @@ while True:
     print("\n1. Add application")
     print("2. Show applications")
     print("3. Update status")
-    print("4. Count rejected")
+    print("4. Rejection rate")
     print("5. Follow-up reminders")
     print("6. Quit")
     choice = input("Choose: ")
@@ -83,7 +92,7 @@ while True:
         new_status = input("New status: ")
         update_status(my_applications, company, new_status)
     elif choice == "4":
-        print("Rejected:", count_rejected(my_applications))
+        rejection_rate(my_applications)
     elif choice == "5":
         follow_up_reminders(my_applications)
     elif choice == "6":
