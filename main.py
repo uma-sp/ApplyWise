@@ -1,10 +1,12 @@
 import json
 
+from datetime import date
+
 print("ApplyWise is running")
 
 
 def add_application(applications, company, role):
-    applications.append({"company": company, "role": role, "status": "Applied"})
+    applications.append({"company": company, "role": role, "status": "Applied", "date": date.today().isoformat()})
 
 def save_applications(applications):
     with open("applications.json", "w") as file:
@@ -43,6 +45,19 @@ def count_statuses(applications):
             counts[status] = 1
     return counts
 
+def follow_up_reminders(applications):
+    print("Applications waiting 7+ days with no reply:")
+    found = False
+    for app in applications:
+        if app["status"] == "Applied" and "date" in app:
+            days_waiting = (date.today() - date.fromisoformat(app["date"])).days
+            if days_waiting >= 7:
+                print(app["company"], "-", app["role"], "-", days_waiting, "days")
+                found = True
+    if not found:
+        print("No follow-ups due.")
+
+
 my_applications = load_applications()
 
 while True:
@@ -50,7 +65,8 @@ while True:
     print("2. Show applications")
     print("3. Update status")
     print("4. Count rejected")
-    print("5. Quit")
+    print("5. Follow-up reminders")
+    print("6. Quit")
     choice = input("Choose: ")
 
     if choice == "1":
@@ -69,6 +85,8 @@ while True:
     elif choice == "4":
         print("Rejected:", count_rejected(my_applications))
     elif choice == "5":
+        follow_up_reminders(my_applications)
+    elif choice == "6":
         save_applications(my_applications)
         break 
     else:
