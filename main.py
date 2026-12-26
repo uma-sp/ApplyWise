@@ -1,4 +1,4 @@
-from storage import load_applications, save_applications, add_application
+from storage import load_applications, save_applications, add_application, update_status
 
 from datetime import date
 
@@ -7,11 +7,6 @@ print("ApplyWise is running")
 def show_applications(applications):
     for app in applications:
         print(app["company"], "-", app["role"], "-", app["status"])
-
-def update_status(applications, company, new_status):
-    for app in applications:
-        if app["company"] == company:
-            app["status"] = new_status
 
 def count_rejected(applications):
     count = 0
@@ -64,8 +59,8 @@ while True:
     choice = input("Choose: ")
 
     if choice == "1":
-        company = input("Company: ")
-        role = input("Role: ")
+        company = input("Company: ").strip()
+        role = input("Role: ").strip()
         if company.strip() == "" or role.strip() == "":
             print("Company and role can't be empty.")
         else:
@@ -73,7 +68,7 @@ while True:
     elif choice == "2":
         show_applications(my_applications)
     elif choice == "3":
-        company = input("Company to update: ")
+        company = input("Company to update: ").strip()
         new_status = input("New status: ")
         update_status(my_applications, company, new_status)
     elif choice == "4":

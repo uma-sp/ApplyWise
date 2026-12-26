@@ -1,5 +1,5 @@
 from flask import Flask, request, redirect
-from storage import load_applications, save_applications, add_application
+from storage import load_applications, save_applications, add_application, update_status
 
 app = Flask(__name__)
 
@@ -19,8 +19,8 @@ def show_applications_page():
 @app.route("/applications/new", methods=["GET", "POST"])
 def new_application():
     if request.method == "POST":
-        company = request.form["company"]
-        role = request.form["role"]
+        company = request.form["company"].strip()
+        role = request.form["role"].strip()
         if company.strip() != "" and role.strip() != "":
             applications = load_applications()
             add_application(applications, company, role)
@@ -32,6 +32,29 @@ def new_application():
         Company: <input name="company">
         Role: <input name="role">
         <button type="submit">Save</button>
+    </form>
+    '''
+
+@app.route("/applications/update", methods=["GET", "POST"])
+def update_application():
+    if request.method == "POST":
+        company = request.form["company"]
+        new_status = request.form["status"]
+        if company.strip() != "":
+            applications = load_applications()
+            update_status(applications, company, new_status)
+            save_applications(applications)
+        return redirect("/applications")
+    return '''
+    <h1>Update status</h1>
+    <form method="post">
+        Company: <input name="company">
+        Status: <select name="status">
+            <option>Applied</option>
+            <option>Interview</option>
+            <option>Rejected</option>
+        </select>
+        <button type="submit">Update</button>
     </form>
     '''
 

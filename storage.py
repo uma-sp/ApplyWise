@@ -12,5 +12,10 @@ def load_applications():
     except FileNotFoundError:
         return []
 
+def update_status(applications, company, new_status):
+    for app in applications:
+        if app["company"] == company:
+            app["status"] = new_status
+
 def add_application(applications, company, role):
     applications.append({"company": company, "role": role, "status": "Applied", "date": date.today().isoformat()})
