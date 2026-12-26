@@ -1,5 +1,5 @@
 from flask import Flask, request, redirect
-from storage import load_applications, save_applications, add_application, update_status
+from storage import load_applications, save_applications, add_application, update_status, count_rejected
 
 app = Flask(__name__)
 
@@ -14,6 +14,11 @@ def show_applications_page():
     for item in applications:
         lines.append("<li>" + item["company"] + " - " + item["role"] + " - " + item["status"] + "</li>")
     lines.append("</ul>")
+    total = len(applications)
+    if total > 0:
+        rejected = count_rejected(applications)
+        rate = rejected/total * 100
+        lines.append("<p>Rejection rate: " + str(round(rate, 1)) + "%</p>")
     return "\n".join(lines)
 
 @app.route("/applications/new", methods=["GET", "POST"])

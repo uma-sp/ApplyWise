@@ -1,4 +1,4 @@
-from storage import load_applications, save_applications, add_application, update_status
+from storage import load_applications, save_applications, add_application, update_status, count_rejected
 
 from datetime import date
 
@@ -7,13 +7,6 @@ print("ApplyWise is running")
 def show_applications(applications):
     for app in applications:
         print(app["company"], "-", app["role"], "-", app["status"])
-
-def count_rejected(applications):
-    count = 0
-    for app in applications:
-        if app["status"] == "Rejected":
-            count = count + 1
-    return count
 
 def count_statuses(applications):
     counts = {}
