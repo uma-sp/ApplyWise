@@ -1,23 +1,11 @@
-import json
+from storage import load_applications, save_applications
 
 from datetime import date
 
 print("ApplyWise is running")
 
-
 def add_application(applications, company, role):
     applications.append({"company": company, "role": role, "status": "Applied", "date": date.today().isoformat()})
-
-def save_applications(applications):
-    with open("applications.json", "w") as file:
-        json.dump(applications, file)
-
-def load_applications():
-    try:
-        with open("applications.json", "r") as file:
-            return json.load(file)
-    except FileNotFoundError:
-        return []
 
 def show_applications(applications):
     for app in applications:
