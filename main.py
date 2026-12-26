@@ -1,11 +1,8 @@
-from storage import load_applications, save_applications
+from storage import load_applications, save_applications, add_application
 
 from datetime import date
 
 print("ApplyWise is running")
-
-def add_application(applications, company, role):
-    applications.append({"company": company, "role": role, "status": "Applied", "date": date.today().isoformat()})
 
 def show_applications(applications):
     for app in applications:

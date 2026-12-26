@@ -1,3 +1,4 @@
+from datetime import date
 import json
 
 def save_applications(applications):
@@ -10,3 +11,6 @@ def load_applications():
             return json.load(file)
     except FileNotFoundError:
         return []
+
+def add_application(applications, company, role):
+    applications.append({"company": company, "role": role, "status": "Applied", "date": date.today().isoformat()})
