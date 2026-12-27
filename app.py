@@ -3,16 +3,64 @@ from storage import load_applications, save_applications, add_application, updat
 
 app = Flask(__name__)
 
+STYLE = """
+<style>
+  body {
+    background: #F5EFE0;
+    font-family: Georgia, serif;
+    color: #1E4D2B;
+    margin: 0;
+  }
+  header {
+    background: #1E4D2B;
+    color: #F5EFE0;
+    padding: 24px 32px;
+  }
+  header h1 { margin: 0; font-size: 28px; }
+  main { padding: 32px; }
+  a { color: #1E4D2B; }
+  .nav { display: flex; gap: 20px; flex-wrap: wrap; }
+  .card {
+    background: #FFFDF6;
+    border: 2px solid #1E4D2B;
+    border-radius: 12px;
+    padding: 24px;
+    min-width: 200px;
+    text-align: center;
+    font-size: 18px;
+    text-decoration: none;
+    color: #1E4D2B;
+  }
+  .card:hover { background: #E4EDD8; }
+</style>
+"""
+
+def page(title, body):
+    return f"""<!DOCTYPE html>
+<html>
+<head>
+  <title>{title}</title>
+  {STYLE}
+</head>
+<body>
+  <header><h1>ApplyWise</h1></header>
+  <main>
+    {body}
+  </main>
+</body>
+</html>"""
+
 @app.route("/")
 def home():
-    return '''
-    <h1>ApplyWise</h1>
-    <ul>
-        <li><a href="/applications">View applications</a></li>
-        <li><a href="/applications/new">Add application</a></li>
-        <li><a href="/applications/update">Update status</a></li>
-    </ul>
+    body = '''
+    <h2>Welcome to the ApplyWise job tracker</h2>
+    <div class="nav">
+      <a class="card" href="/applications">View applications</a>
+      <a class="card" href="/applications/new">Add application</a>
+      <a class="card" href="/applications/update">Update status</a>
+    </div>
     '''
+    return page("Home", body)
 
 @app.route("/applications")
 def show_applications_page():
