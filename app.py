@@ -5,7 +5,14 @@ app = Flask(__name__)
 
 @app.route("/")
 def home():
-    return " ApplyWise web is running"
+    return '''
+    <h1>ApplyWise</h1>
+    <ul>
+        <li><a href="/applications">View applications</a></li>
+        <li><a href="/applications/new">Add application</a></li>
+        <li><a href="/applications/update">Update status</a></li>
+    </ul>
+    '''
 
 @app.route("/applications")
 def show_applications_page():
