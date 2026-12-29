@@ -1,11 +1,11 @@
+import os
 from flask import Flask, request, redirect, session
 from werkzeug.security import generate_password_hash, check_password_hash
 from urllib.parse import quote 
 from storage import load_applications, save_applications, add_application, update_status, count_rejected, load_users, save_users
 
 app = Flask(__name__)
-app.secret_key = "applywise-dev-key-change-later"
-
+app.secret_key = os.environ.get("SECRET_KEY", "applywise-dev-key-change-later")
 STYLE = """
 <style>
   body {
