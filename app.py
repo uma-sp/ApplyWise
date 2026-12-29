@@ -32,6 +32,11 @@ STYLE = """
     color: #1E4D2B;
   }
   .card:hover { background: #E4EDD8; }
+  table { border-collapse: collapse; width: 100%; background: #FFFDF6; }
+  th, td { border: 1px solid #1E4D2B; padding: 10px; text-align: left; }
+  th { background: #E4EDD8; }
+  input, select { padding: 8px; border: 1px solid #1E4D2B; border-radius: 6px; font-size: 16px; }
+  button { background: #1E4D2B; color: #F5EFE0; border: none; border-radius: 8px; padding: 10px 20px; font-size: 16px; cursor: pointer; }
 </style>
 """
 
@@ -65,58 +70,71 @@ def home():
 @app.route("/applications")
 def show_applications_page():
     applications = load_applications()
-    lines = ["<h1>My Applications</h1>", "<ul>"]
+    rows = ""
     for item in applications:
-        lines.append("<li>" + item["company"] + " - " + item["role"] + " - " + item["status"] + "</li>")
-    lines.append("</ul>")
+        rows += "<tr><td>" + item["company"] + "</td><td>" + item["role"] + "</td><td>" + item["status"] + "</td><td>" + item.get("date", "-") + "</td></tr>"
+    body = '''
+    <h2>My applications</h2>
+    <table>
+      <tr><th>Company</th><th>Role</th><th>Status</th><th>Date</th></tr>
+    '''
+    body += rows
+    body += "</table>"
     total = len(applications)
     if total > 0:
         rejected = count_rejected(applications)
-        rate = rejected/total * 100
-        lines.append("<p>Rejection rate: " + str(round(rate, 1)) + "%</p>")
-    return "\n".join(lines)
+        rate = rejected / total * 100
+        body += "<p>Rejection rate: " + str(round(rate, 1)) + "%</p>"
+    body += '<p><a href="/">Back to home</a></p>'
+    return page("Applications", body)
 
 @app.route("/applications/new", methods=["GET", "POST"])
 def new_application():
     if request.method == "POST":
         company = request.form["company"].strip()
         role = request.form["role"].strip()
-        if company.strip() != "" and role.strip() != "":
+        if company != "" and role != "":
             applications = load_applications()
             add_application(applications, company, role)
             save_applications(applications)
         return redirect("/applications")
-    return '''
-    <h1>Add application</h1>
+    body = '''
+    <h2>Add application</h2>
     <form method="post">
-        Company: <input name="company">
-        Role: <input name="role">
-        <button type="submit">Save</button>
+      <p>Company: <input name="company"></p>
+      <p>Role: <input name="role"></p>
+      <button type="submit">Save</button>
     </form>
+    <p><a href="/">Back to home</a></p>
     '''
+    return page("Add application", body)
 
 @app.route("/applications/update", methods=["GET", "POST"])
 def update_application():
     if request.method == "POST":
-        company = request.form["company"]
+        company = request.form["company"].strip()
         new_status = request.form["status"]
-        if company.strip() != "":
+        if company != "":
             applications = load_applications()
             update_status(applications, company, new_status)
             save_applications(applications)
         return redirect("/applications")
-    return '''
-    <h1>Update status</h1>
+    body = '''
+    <h2>Update status</h2>
     <form method="post">
-        Company: <input name="company">
-        Status: <select name="status">
-            <option>Applied</option>
-            <option>Interview</option>
-            <option>Rejected</option>
+      <p>Company: <input name="company"></p>
+      <p>Status:
+        <select name="status">
+          <option>Applied</option>
+          <option>Interview</option>
+          <option>Rejected</option>
         </select>
-        <button type="submit">Update</button>
+      </p>
+      <button type="submit">Update</button>
     </form>
+    <p><a href="/">Back to home</a></p>
     '''
+    return page("Update status", body)
 
 if __name__ == "__main__":
     app.run(debug = True)
