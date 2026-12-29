@@ -1,4 +1,5 @@
 from flask import Flask, request, redirect
+from urllib.parse import quote 
 from storage import load_applications, save_applications, add_application, update_status, count_rejected
 
 app = Flask(__name__)
@@ -72,11 +73,16 @@ def show_applications_page():
     applications = load_applications()
     rows = ""
     for item in applications:
-        rows += "<tr><td>" + item["company"] + "</td><td>" + item["role"] + "</td><td>" + item["status"] + "</td><td>" + item.get("date", "-") + "</td></tr>"
+        rows += f'<tr><td>{item["company"]}</td><td>{item["role"]}</td><td>{item["status"]}</td><td>{item.get("date", "-")}</td><td><a href="/applications/update?company={quote(item["company"])}">Edit</a></td></tr>'
     body = '''
     <h2>My applications</h2>
+    <div class="nav">
+      <a class="card" href="/applications/new">Add application</a>
+      <a class="card" href="/applications/update">Update status</a>
+    </div>
+    <br>
     <table>
-      <tr><th>Company</th><th>Role</th><th>Status</th><th>Date</th></tr>
+      <tr><th>Company</th><th>Role</th><th>Status</th><th>Date</th><th>Edit</th></tr>
     '''
     body += rows
     body += "</table>"
@@ -119,10 +125,11 @@ def update_application():
             update_status(applications, company, new_status)
             save_applications(applications)
         return redirect("/applications")
-    body = '''
+    prefill = request.args.get("company", "")
+    body = f'''
     <h2>Update status</h2>
     <form method="post">
-      <p>Company: <input name="company"></p>
+      <p>Company: <input name="company" value="{prefill}"></p>
       <p>Status:
         <select name="status">
           <option>Applied</option>
