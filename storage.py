@@ -1,13 +1,18 @@
-from datetime import date
 import json
+import os
+from datetime import date
+
+DATA_DIR = os.environ.get("DATA_DIR", ".")
+APPLICATIONS_FILE = os.path.join(DATA_DIR, "applications.json")
+USERS_FILE = os.path.join(DATA_DIR, "users.json")
 
 def save_applications(applications):
-    with open("applications.json", "w") as file:
+    with open(APPLICATIONS_FILE, "w") as file:
         json.dump(applications, file)
 
 def load_applications():
     try:
-        with open("applications.json", "r") as file:
+        with open(APPLICATIONS_FILE, "r") as file:
             return json.load(file)
     except FileNotFoundError:
         return []
@@ -16,8 +21,6 @@ def update_status(applications, company, new_status):
     for app in applications:
         if app["company"] == company:
             app["status"] = new_status
-
-USERS_FILE = "users.json"
 
 def load_users():
     try:
